@@ -1,0 +1,3 @@
+import { getJobs } from "@/lib/job-store";
+const cols=["New","Reviewed","Apply Today","Applied","Follow-up Due","Interview","Rejected","Offer"];
+export default async function Pipeline(){const jobs=await getJobs();return <div><h2 className="text-2xl font-semibold mb-3">Pipeline</h2><div className="grid md:grid-cols-4 gap-3">{cols.map(c=><div key={c} className="card"><h3 className="font-semibold mb-2">{c}</h3><div className="space-y-2">{jobs.filter(j=>j.status===c).map(j=><div key={j.id} className="bg-slate-800 rounded p-2 text-sm">{j.title}<div className="text-slate-400">{j.company}</div></div>)}</div></div>)}</div></div>}
